@@ -38,8 +38,11 @@ services:
       AWS_SECRET_ACCESS_KEY: test
       AWS_DEFAULT_REGION: ap-northeast-1
       FLOCI_STORAGE_MODE: hybrid
+      FLOCI_SERVICES_DOCKER_NETWORK: compose_default
+      FLOCI_DEFAULT_REGION: ap-northeast-1
     volumes:
       - floci-data:/app/data
+      - /var/run/docker.sock:/var/run/docker.sock
 
   floci-ui:
     image: floci/floci-ui:latest
